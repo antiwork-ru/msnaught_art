@@ -56,12 +56,12 @@ export default function Home() {
         </motion.div>
         <div className="relative z-10 text-center px-4">
           <motion.h1
-            className="text-6xl md:text-8xl font-serif text-rust mb-6 tracking-wider"
+            className="text-6xl md:text-9xl font-serif text-rust mb-6 tracking-wider"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
           >
-            Тлен и Ржавчина
+            MsNaught
           </motion.h1>
           <motion.p
             className="text-xl md:text-2xl text-warm max-w-2xl mx-auto"
@@ -69,7 +69,7 @@ export default function Home() {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 1 }}
           >
-            Погрузитесь в мир мрачной эстетики, где каждое полотно — окно в тёмное зазеркалье.
+            Погрузитесь в мой мир мрачной эстетики.
           </motion.p>
           <motion.div
             className="mt-10"
@@ -115,7 +115,7 @@ export default function Home() {
               </div>
               {/* Подпись */}
               <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-dark-page border border-rust/50 px-4 py-1 rounded-full">
-                <span className="text-rust text-sm font-serif tracking-wider">Имя Фамилия</span>
+                <span className="text-rust text-sm font-serif tracking-wider">MsNaught</span>
               </div>
             </motion.div>
 
@@ -128,14 +128,13 @@ export default function Home() {
               variants={fadeInUp}
               custom={1}
             >
-              <h2 className="text-4xl font-serif text-rust mb-6">О художнике</h2>
+              <h2 className="text-4xl font-serif text-rust mb-6">Обо мне</h2>
               <div className="prose prose-invert text-warm leading-relaxed text-lg space-y-4">
                 <p className="text-xl font-serif italic text-warm-dark border-l-4 border-rust/60 pl-4">
-                  «Красота — это трещина, через которую просачивается тьма.»
+                  «Какая-нибудь твоя любимая мрачная цитата.»
                 </p>
                 <p>
-                  [Имя художника] — создатель тёмных миров, где ржавчина времени переплетается с холодной красотой увядания.
-                  Работает в техниках цифровой живописи и традиционных материалов, исследуя темы тлена, памяти и индустриального декаданса.
+                  MsNaught (либо Катя, Екатерина, как ты себя позиционируешь) — твоё описание.
                 </p>
               </div>
               <a
@@ -238,9 +237,9 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-decay/90 via-decay/50 to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-center">
-                  <h3 className="text-3xl font-serif text-rust mb-2">Комиссии</h3>
+                  <h3 className="text-3xl font-serif text-rust mb-2">Заказы</h3>
                   <p className="text-warm mb-4 text-sm">
-                    Принимаю заказы на иллюстрации, портреты, оформление альбомов в тёмной эстетике.
+                    Принимаю заказы на иллюстрации, портреты, оформление альбомов в собственной эстетике.
                   </p>
                   {/* Кнопка "Подробнее" переписана в span, так как ссылка уже есть выше */}
                   <span className="inline-flex items-center text-rust hover:text-rust-glow transition-colors">
@@ -296,7 +295,7 @@ export default function Home() {
 
         <div className="relative max-w-2xl mx-auto px-4 text-center">
           <motion.h2
-            className="text-4xl font-serif text-rust mb-8"
+            className="text-4xl font-serif text-rust mb-6"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -306,14 +305,14 @@ export default function Home() {
             Свяжитесь со мной
           </motion.h2>
           <motion.p
-            className="text-warm mb-8 text-lg leading-relaxed"
+            className="text-warm mb-6 text-lg leading-relaxed"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={fadeInUp}
             custom={1}
           >
-            Для заказов, вопросов или просто поболтать о тёмном искусстве.
+            На случай, если у вас возникнут какие-либо вопросы.
           </motion.p>
           <motion.div
             className="flex flex-wrap justify-center gap-4"

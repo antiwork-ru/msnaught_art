@@ -2,7 +2,7 @@
 
 import { motion, Variants } from "framer-motion";
 import Image from "next/image";
-import { Artwork } from "@/data/artworks";
+import { Artwork } from "@/types";
 
 const cardVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
@@ -33,7 +33,7 @@ export default function ArtworkCard({ artwork, index, onSelect }: ArtworkCardPro
         >
             <div className="relative w-full h-72">
                 <Image
-                    src={artwork.src}
+                    src={artwork.imageUrl}
                     alt={artwork.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"

@@ -12,9 +12,9 @@ export default function Header() {
             <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
                 <Link
                     href="/"
-                    className="text-2xl font-serif text-rust hover:text-rust-glow transition-colors"
+                    className="text-xl font-serif text-rust hover:text-rust-glow transition-colors"
                 >
-                    Тлен.
+                    MsNaught
                 </Link>
 
                 {/* Десктопная навигация */}
@@ -35,7 +35,7 @@ export default function Header() {
                         href="/about"
                         className="text-warm hover:text-rust transition-colors"
                     >
-                        О художнике
+                        Обо мне
                     </Link>
                     <Link
                         href="/#contact"
@@ -106,7 +106,7 @@ export default function Header() {
                                 className="text-warm hover:text-rust transition-colors"
                                 onClick={() => setMobileMenuOpen(false)}
                             >
-                                О художнике
+                                Обо мне
                             </Link>
                             <Link
                                 href="/#contact"

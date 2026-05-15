@@ -1,40 +1,79 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 export default function CustomCursor() {
-    const [position, setPosition] = useState({ x: 0, y: 0 });
+    const cursorRef = useRef<HTMLDivElement>(null);
+    const posRef = useRef({ x: -100, y: -100 });
+    const rafRef = useRef<number>(0);
     const [visible, setVisible] = useState(false);
 
+    // Скрываем системный курсор глобально
     useEffect(() => {
-        const handleMouseMove = (e: MouseEvent) => {
-            setPosition({ x: e.clientX, y: e.clientY });
-            if (!visible) setVisible(true);
+        const style = document.createElement("style");
+        style.innerHTML = `* { cursor: none !important; }`;
+        document.head.appendChild(style);
+        return () => {
+            document.head.removeChild(style);
         };
-        const handleMouseLeave = () => setVisible(false);
-        const handleMouseEnter = () => setVisible(true);
+    }, []);
 
-        window.addEventListener("mousemove", handleMouseMove);
-        document.body.addEventListener("mouseleave", handleMouseLeave);
-        document.body.addEventListener("mouseenter", handleMouseEnter);
+    useEffect(() => {
+        const move = (e: MouseEvent) => {
+            posRef.current = { x: e.clientX, y: e.clientY };
+            setVisible(prev => prev ? prev : true);
+        };
+        const leave = () => setVisible(false);
+        const enter = () => setVisible(true);
+
+        window.addEventListener("mousemove", move);
+        document.body.addEventListener("mouseleave", leave);
+        document.body.addEventListener("mouseenter", enter);
+
+        // Цикл анимации: обновляем позицию на каждом кадре
+        const animate = () => {
+            if (cursorRef.current && visible) {
+                cursorRef.current.style.transform = `translate3d(${posRef.current.x}px, ${posRef.current.y}px, 0)`;
+            }
+            rafRef.current = requestAnimationFrame(animate);
+        };
+        rafRef.current = requestAnimationFrame(animate);
 
         return () => {
-            window.removeEventListener("mousemove", handleMouseMove);
-            document.body.removeEventListener("mouseleave", handleMouseLeave);
-            document.body.removeEventListener("mouseenter", handleMouseEnter);
+            cancelAnimationFrame(rafRef.current);
+            window.removeEventListener("mousemove", move);
+            document.body.removeEventListener("mouseleave", leave);
+            document.body.removeEventListener("mouseenter", enter);
         };
     }, [visible]);
 
-    if (!visible) return null;
-
     return (
-        <motion.div
-            className="fixed top-0 left-0 pointer-events-none z-[100]"
-            animate={{ x: position.x - 16, y: position.y - 16 }}
-            transition={{ type: "spring", stiffness: 500, damping: 28 }}
+        <div
+            ref={cursorRef}
+            className="fixed top-0 left-0 pointer-events-none z-[100] transition-opacity duration-100 will-change-transform"
+            style={{
+                opacity: visible ? 1 : 0,
+                // Смещаем левый верхний угол стрелки к точке клика
+                transform: 'translate3d(-100px, -100px, 0)',
+            }}
         >
-            <div className="w-8 h-8 rounded-full bg-rust/40 backdrop-blur-sm border border-rust shadow-[0_0_15px_rgba(184,82,10,0.5)]" />
-        </motion.div>
+            <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]"
+            >
+                {/* Стандартная форма стрелки-указателя Windows (левый верхний угол SVG = горячая точка) */}
+                <path
+                    d="M 4.5 2.5 L 18.5 16.5 L 13.5 16.5 L 11.5 20.5 L 9.5 16.5 L 4.5 16.5 Z"
+                    fill="#B85A0A"       // ржавый цвет заливки
+                    stroke="#4A2500"     // тёмно-ржавая обводка
+                    strokeWidth="1.8"    // чуть жирнее
+                    strokeLinejoin="round"
+                />
+            </svg>
+        </div>
     );
 }

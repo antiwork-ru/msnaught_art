@@ -8,7 +8,7 @@ export default function AmbientSound() {
 
     const toggle = () => {
         if (!audioRef.current) {
-            audioRef.current = new Audio("/audio/rain.mp3");
+            audioRef.current = new Audio("/audio/black_is_back.mp3");
             audioRef.current.loop = true;
             audioRef.current.volume = 0.3;
         }

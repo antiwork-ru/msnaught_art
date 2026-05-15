@@ -5,9 +5,9 @@ import CustomCursor from "@/components/CustomCursor";
 import AmbientSound from "@/components/AmbientSound";
 
 export const metadata: Metadata = {
-  title: "Тёмное искусство | Художник",
+  title: "MsNaught Art",
   description:
-    "Портфолио художника, работающего в мрачной атмосферной стилистике. Цифровые и традиционные рисунки, товары и услуги.",
+    "Цифровые и традиционные рисунки, товары и услуги.",
 };
 
 export default function RootLayout({
@@ -25,13 +25,13 @@ export default function RootLayout({
 
             <div className="mb-4 md:mb-0 w-full text-center">
               <span className="text-rust font-serif">
-                © {new Date().getFullYear()} Художник. Все права защищены.
+                © {new Date().getFullYear()} MsNaught. Все права защищены.
               </span>
             </div>
           </div>
         </footer>
         <AmbientSound />
-        {/* <CustomCursor /> */}
+        <CustomCursor />
       </body>
     </html>
   );
