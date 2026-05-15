@@ -53,8 +53,8 @@ export default function CustomCursor() {
             className="fixed top-0 left-0 pointer-events-none z-[100] transition-opacity duration-100 will-change-transform"
             style={{
                 opacity: visible ? 1 : 0,
-                // Смещаем левый верхний угол стрелки к точке клика
-                transform: 'translate3d(-100px, -100px, 0)',
+                // Смещаем на -4px (горячая точка) чтобы кончик был точно под курсором
+                transform: 'translate3d(-4px, -4px, 0)',
             }}
         >
             <svg
@@ -63,7 +63,7 @@ export default function CustomCursor() {
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)]"
+                className="drop-shadow-[0_2px_2px_rgba(0,0,0,0.5)]"
             >
                 {/* Стандартная форма стрелки-указателя Windows (левый верхний угол SVG = горячая точка) */}
                 <path

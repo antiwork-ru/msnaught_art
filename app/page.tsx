@@ -27,7 +27,7 @@ export default function Home() {
   const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   const featuredWorks = [
-    { id: 1, src: "/images/work1.jpg", alt: "Цифровой рисунок 1", tag: "цифра" },
+    { id: 1, src: "/images/work1.jpg", alt: "Цифровой рисунок 1", tag: "традиция" },
     { id: 2, src: "/images/work2.jpg", alt: "Традиционная картина 1", tag: "традиция" },
     { id: 3, src: "/images/work3.jpg", alt: "Цифровой рисунок 2", tag: "цифра" },
   ];
@@ -40,15 +40,16 @@ export default function Home() {
         className="relative h-screen flex items-center justify-center overflow-hidden"
       >
         {/* Фоновое изображение с параллаксом */}
-        <motion.div
-          className="absolute inset-0 z-0 "
-          style={{ y: heroY, opacity: heroOpacity }}
-        >
+        <motion.div className="absolute inset-0 z-0" style={{ y: heroY, opacity: heroOpacity }}>
           <Image
             src="/images/hero-bg.jpg"
             alt="Фоновое изображение"
             fill
-            className="object-cover"
+            className="object-cover object-[10%_center] md:object-center sm:object-right"
+            // Объяснение className:
+            // object-cover - сохраняет пропорции
+            // object-center - по умолчанию (на десктопе)
+            // sm:object-right - смещает вправо на мобильных/планшетах (sm)
             priority
           />
           {/* Дополнительное затемнение для сохранения читаемости текста */}
@@ -88,7 +89,7 @@ export default function Home() {
       </section>
 
       {/* Секция "О художнике" */}
-      <section className="relative py-24 border-t border-rust/30 bg-gradient-to-b from-dark-page to-decay/10 overflow-hidden">
+      <section className="relative py-24 pb-12 sm:pb-24 border-t border-rust/30 bg-gradient-to-b from-dark-page to-decay/10 overflow-hidden">
         {/* Декоративное пятно */}
         <div className="absolute -right-20 top-10 w-72 h-72 bg-rust/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -182,7 +183,7 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-decay/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
                   <span className="text-warm text-sm font-medium uppercase tracking-wider">
-                    #{work.tag}
+                    {work.tag}
                   </span>
                 </div>
               </motion.div>
@@ -336,7 +337,7 @@ export default function Home() {
             </a>
             <a
               href="mailto:artist@example.com"
-              className="border border-warm-dark text-warm-dark px-8 py-3 rounded-full hover:bg-warm-dark hover:text-white transition-all hover:shadow-[0_0_20px_rgba(197,195,196,0.3)]"
+              className="border border-rust text-rust px-8 py-3 rounded-full hover:border-warm-dark hover:bg-warm-dark hover:text-white transition-all hover:shadow-[0_0_20px_rgba(197,195,196,0.3)]"
             >
               Email
             </a>

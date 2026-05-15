@@ -10,7 +10,7 @@ interface ImageModalProps {
     title?: string;
     tags?: string[];
     category?: "digital" | "traditional" | "original" | "print";
-    price?: number;
+    price?: number | null; // допускаем null
     status?: "available" | "sold";
     onClose: () => void;
     onBuy?: () => void;
@@ -35,7 +35,6 @@ export default function ImageModal({
         return () => window.removeEventListener("keydown", handleKey);
     }, [onClose]);
 
-    // Определяем читаемое название рубрики
     const categoryLabel =
         category === "digital"
             ? "Цифровой рисунок"
@@ -73,7 +72,6 @@ export default function ImageModal({
                         </button>
 
                         <div className="flex flex-col md:flex-row h-full">
-                            {/* Картина в раме */}
                             <div className="md:w-2/3 relative flex items-center justify-center p-6 bg-decay/20">
                                 <div className="relative w-full h-80 md:h-[70vh]">
                                     <div className="absolute -inset-3 border-[12px] border-[#2A1F1F] shadow-[inset_0_0_20px_rgba(0,0,0,0.8),0_0_30px_rgba(184,82,10,0.3)]" />
@@ -89,7 +87,6 @@ export default function ImageModal({
                                 </div>
                             </div>
 
-                            {/* Информация (если есть) */}
                             {(title || tags || category || price || status) && (
                                 <div className="md:w-1/3 p-6 flex flex-col justify-center border-l border-decay/30">
                                     {title && (
@@ -108,9 +105,11 @@ export default function ImageModal({
                                         </div>
                                     )}
                                     {categoryLabel && (
-                                        <p className="text-warm-dark text-sm mb-1">Рубрика: {categoryLabel}</p>
+                                        <p className="text-warm-dark text-sm mb-1">
+                                            Рубрика: {categoryLabel}
+                                        </p>
                                     )}
-                                    {price !== undefined && (
+                                    {price != null && (
                                         <p className="text-xl font-bold text-rust mt-4">
                                             {price.toLocaleString("ru-RU")} ₽
                                         </p>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
-import CustomCursor from "@/components/CustomCursor";
+// import CustomCursor from "@/components/CustomCursor";
 import AmbientSound from "@/components/AmbientSound";
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ru">
+    <html lang="ru" data-scroll-behavior="smooth">
       <body className="font-sans antialiased "> // пока без cursor-none
         <Header />
         <main className="pt-0">{children}</main>
@@ -31,7 +31,7 @@ export default function RootLayout({
           </div>
         </footer>
         <AmbientSound />
-        <CustomCursor />
+        {/* <CustomCursor /> */}
       </body>
     </html>
   );

@@ -77,8 +77,8 @@ export default function ShopClient({ products, services }: ShopClientProps) {
                         key={cat}
                         onClick={() => setFilter(cat as typeof filter)}
                         className={`px-6 py-2 text-lg font-serif transition-colors ${filter === cat
-                                ? "text-warm border-b-2 border-rust"
-                                : "text-warm-dark hover:text-warm"
+                            ? "text-warm border-b-2 border-rust"
+                            : "text-warm-dark hover:text-warm"
                             }`}
                     >
                         {cat === "all" ? "Все товары" : cat === "original" ? "Оригиналы" : "Принты"}
@@ -124,7 +124,7 @@ export default function ShopClient({ products, services }: ShopClientProps) {
                                 {item.status === "available" ? (
                                     <button
                                         onClick={() => handleBuy(item)}
-                                        className="bg-rust hover:bg-rust-glow text-white px-4 py-2 rounded-full transition-colors text-sm"
+                                        className="text-rust border border-rust px-4 py-2 rounded-full hover:bg-rust hover:text-white transition-colors text-sm"
                                     >
                                         Купить
                                     </button>

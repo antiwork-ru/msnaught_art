@@ -65,7 +65,7 @@ export default function GalleryClient({ artworks }: GalleryClientProps) {
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.3 }}
                 >
-                    Погрузитесь в мою коллекцию работ, исследующую эстетику увядания и тлена.
+                    Моя коллекция работ, исследующая эстетику увядания и тлена.
                 </motion.p>
 
                 <GalleryFilter current={categoryFilter} onFilterChange={setCategoryFilter} />
